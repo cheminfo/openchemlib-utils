@@ -554,3 +554,13 @@ test('getHoseFragment ignores the custom labels of the molecule', () => {
   );
   expect(labelled.getAtomCustomLabel(1)).toBe('C2');
 });
+
+test.each([
+  ['O=C1NC(=O)NC(=O)C1(CC)CC=C', 1, 6],
+  ['OC(c1ccc(Cl)cc1)(c2ccc(Cl)cc2)C(Cl)(Cl)Cl', 2, 9],
+])('enantiotopic atoms of %s have the same hose codes', (smiles, a, b) => {
+  const topicMolecule = new TopicMolecule(Molecule.fromSmiles(smiles));
+
+  expect(topicMolecule.diaIDs[a]).toBe(topicMolecule.diaIDs[b]);
+  expect(topicMolecule.hoseCodes[a]).toStrictEqual(topicMolecule.hoseCodes[b]);
+});
