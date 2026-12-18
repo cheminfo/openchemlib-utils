@@ -505,3 +505,62 @@ function extratMapNo(molfile) {
   }
   return atomMapNos;
 }
+
+test('fromMolecule keeps the options', () => {
+  const options = {
+    maxPathLength: 7,
+    maxNbAtoms: 10,
+    logger: new FifoLogger('test.log'),
+  };
+  const octane = Molecule.fromSmiles('CCCCCCCC');
+  const topicMolecule = new TopicMolecule(octane, options);
+
+  const sameMolecule = topicMolecule.fromMolecule(octane.getCompactCopy());
+  const otherMolecule = topicMolecule.fromMolecule(Molecule.fromSmiles('CC'));
+
+  expect(sameMolecule.options).toStrictEqual(options);
+  expect(otherMolecule.options).toStrictEqual(options);
+});
+
+test('getDiaIDsMapping ignores the atoms missing in the original molecule', () => {
+  const original = Molecule.fromSmiles('CCO');
+  original.setAtomMapNo(0, 1, false);
+  const modified = Molecule.fromSmiles('CCO');
+  for (let atom = 0; atom < 3; atom++) {
+    modified.setAtomMapNo(atom, atom + 1, false);
+  }
+  const topicMolecule = new TopicMolecule(original);
+  const { idCode, attachedHydrogensIDCodes } = topicMolecule.diaIDsAndInfo[0];
+  const hydrogenIDCode = attachedHydrogensIDCodes[0];
+
+  expect(topicMolecule.getDiaIDsMapping(modified)).toStrictEqual({
+    [idCode]: idCode,
+    [hydrogenIDCode]: hydrogenIDCode,
+  });
+});
+
+test('getHoseFragment ignores the custom labels of the molecule', () => {
+  const molecule = Molecule.fromSmiles('CCO');
+  const labelled = Molecule.fromSmiles('CCO');
+  labelled.setAtomCustomLabel(1, 'C2');
+
+  const fragment = new TopicMolecule(molecule).getHoseFragment([0]);
+  const labelledFragment = new TopicMolecule(labelled).getHoseFragment([0]);
+
+  const encodeLabels = Molecule.CANONIZER_ENCODE_ATOM_CUSTOM_LABELS;
+
+  expect(labelledFragment.getCanonizedIDCode(encodeLabels)).toBe(
+    fragment.getCanonizedIDCode(encodeLabels),
+  );
+  expect(labelled.getAtomCustomLabel(1)).toBe('C2');
+});
+
+test.each([
+  ['O=C1NC(=O)NC(=O)C1(CC)CC=C', 1, 6],
+  ['OC(c1ccc(Cl)cc1)(c2ccc(Cl)cc2)C(Cl)(Cl)Cl', 2, 9],
+])('enantiotopic atoms of %s have the same hose codes', (smiles, a, b) => {
+  const topicMolecule = new TopicMolecule(Molecule.fromSmiles(smiles));
+
+  expect(topicMolecule.diaIDs[a]).toBe(topicMolecule.diaIDs[b]);
+  expect(topicMolecule.hoseCodes[a]).toStrictEqual(topicMolecule.hoseCodes[b]);
+});

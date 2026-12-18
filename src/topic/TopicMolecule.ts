@@ -185,7 +185,12 @@ export class TopicMolecule {
   ): Molecule {
     const { sphereSize = 2, tagAtoms = rootAtoms, tagAtomFct } = options;
 
-    const fragments = getHoseCodesForAtomsAsFragments(this.moleculeWithH, {
+    // without atoms to tag, the custom labels are the tags
+    const molecule =
+      tagAtoms.length > 0
+        ? getCompactCopyWithoutCustomLabels(this.moleculeWithH)
+        : this.moleculeWithH;
+    const fragments = getHoseCodesForAtomsAsFragments(molecule, {
       rootAtoms,
       minSphereSize: sphereSize,
       maxSphereSize: sphereSize,
@@ -289,9 +294,9 @@ export class TopicMolecule {
     const idCode = molecule.getIDCode();
     if (idCode !== this.idCode) {
       // no way for optimisation
-      return new TopicMolecule(molecule);
+      return new TopicMolecule(molecule, this.options);
     }
-    const topicMolecule = new TopicMolecule(molecule);
+    const topicMolecule = new TopicMolecule(molecule, this.options);
     topicMolecule.cache = {
       canonizedDiaIDs: this.cache.canonizedDiaIDs,
       canonizedHoseCodes: this.cache.canonizedHoseCodes,
@@ -609,7 +614,8 @@ export class TopicMolecule {
     for (const destinationDiaID of destinationDiaIDs) {
       const originalDiaID = originalDiaIDs.find(
         (diaID) => diaID.atomMapNo === destinationDiaID.atomMapNo,
-      ) as DiaIDAndInfo;
+      );
+      if (!originalDiaID) continue;
       const newIDCode = destinationDiaID.idCode;
       const oldIDCode = originalDiaID.idCode;
       if (oldIDCode in mapping) {
@@ -625,7 +631,8 @@ export class TopicMolecule {
     for (const destinationDiaID of destinationDiaIDs) {
       const originalDiaID = originalDiaIDs.find(
         (diaID) => diaID.atomMapNo === destinationDiaID.atomMapNo,
-      ) as DiaIDAndInfo;
+      );
+      if (!originalDiaID) continue;
       for (let i = 0; i < originalDiaID.attachedHydrogensIDCodes.length; i++) {
         const oldHydrogenIDCode = originalDiaID.attachedHydrogensIDCodes.at(
           i,

@@ -13,7 +13,7 @@ describe('getHoseCodesFromDiastereotopicID', () => {
       [
         "fHdPAqTGzT%5EDvj@",
         "eFBBHcAqEAjguW%7EdaxSZh",
-        "gC%60HADIMUHaqAPZtTy%7DiZw%5D%7EdP%5EDvj@",
+        "gC%60HADIMUIPNHJCVbgOmKV%7BotbCpfuP",
         "gJPHADILuTe@x%60hMFJ%5Ce%7CYZw%5C%5E%7FRHOB%5BU@",
         "gJPHADILuTe@x%60hMFJ%5Ce%7CYZw%5C%5E%7FRHOB%5BU@",
       ]
@@ -31,7 +31,7 @@ describe('getHoseCodesFromDiastereotopicID', () => {
       [
         "fHdPAqTGzT%5EDvj@",
         "eFBBHcAqEAjguW%7EdaxSZh",
-        "gC%60HADIMUHaqAPZtTy%7DiZw%5D%7EdP%5EDvj@",
+        "gC%60HADIMUIPNHJCVbgOmKV%7BotbCpfuP",
       ]
     `);
   });

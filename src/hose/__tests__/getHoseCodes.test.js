@@ -161,7 +161,7 @@ describe('getHoseCodes', () => {
 
     let distincts = getDistinctHoses(hoseCodes);
 
-    expect(distincts).toHaveLength(46);
+    expect(distincts).toHaveLength(45);
     expect(distincts).toMatchSnapshot();
 
     hoseCodes = getHoseCodes(molecule, { maxSphereSize: 1, atomLabels: ['C'] });
@@ -170,7 +170,7 @@ describe('getHoseCodes', () => {
 
     distincts = getDistinctHoses(hoseCodes);
 
-    expect(distincts).toHaveLength(29);
+    expect(distincts).toHaveLength(28);
     expect(distincts).toMatchSnapshot();
 
     hoseCodes = getHoseCodes(molecule, { atomLabels: ['C'] });

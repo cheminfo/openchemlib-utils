@@ -104,9 +104,10 @@ export function getHoseCodesForAtomsAsFragments(
       }
 
       fragment.removeExplicitHydrogens();
-      makeRacemic(fragment);
       // we encode atom characteristics in the query features
       addQueryFeaturesAndRemoveMapNo(fragment, molecule);
+      // the query features can create stereocenters, so they must be present
+      makeRacemic(fragment);
       fragments.push(fragment);
     }
   }
