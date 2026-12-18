@@ -1,5 +1,12 @@
 # Changelog
 
+## [8.20.2](https://github.com/cheminfo/openchemlib-utils/compare/v8.20.1...v8.20.2) (2026-12-18)
+
+
+### Bug Fixes
+
+* TopicMolecule keeps options, ignores custom labels and unmapped … ([#255](https://github.com/cheminfo/openchemlib-utils/issues/255)) ([9bccb10](https://github.com/cheminfo/openchemlib-utils/commit/9bccb101df288dd75b596d13abfa7b721756bb5b))
+
 ## [8.20.1](https://github.com/cheminfo/openchemlib-utils/compare/v8.20.0...v8.20.1) (2026-10-27)
 
 
