@@ -1,5 +1,12 @@
 # Changelog
 
+## [8.20.3](https://github.com/cheminfo/openchemlib-utils/compare/v8.20.2...v8.20.3) (2026-12-19)
+
+
+### Bug Fixes
+
+* mark the aromatic bonds in the HOSE fragments ([#259](https://github.com/cheminfo/openchemlib-utils/issues/259)) ([5122a8f](https://github.com/cheminfo/openchemlib-utils/commit/5122a8fed40f30128477b966329976bce74b59d2))
+
 ## [8.20.2](https://github.com/cheminfo/openchemlib-utils/compare/v8.20.1...v8.20.2) (2026-12-18)
 
 
