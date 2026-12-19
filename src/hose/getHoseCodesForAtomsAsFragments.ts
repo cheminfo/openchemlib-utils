@@ -104,6 +104,7 @@ export function getHoseCodesForAtomsAsFragments(
       }
 
       fragment.removeExplicitHydrogens();
+      markAromaticBonds(fragment, molecule);
       // we encode atom characteristics in the query features
       addQueryFeaturesAndRemoveMapNo(fragment, molecule);
       // the query features can create stereocenters, so they must be present
@@ -112,6 +113,25 @@ export function getHoseCodesForAtomsAsFragments(
     }
   }
   return fragments;
+}
+
+/**
+ * Adds a query feature to the bonds that are aromatic in the molecule.
+ * The fragment alone is not enough: a ring cut by the sphere is not aromatic anymore.
+ * @param fragment - The fragment, the atom map numbers are the atoms of the molecule + 1
+ * @param molecule - The molecule the fragment comes from
+ */
+function markAromaticBonds(fragment: Molecule, molecule: Molecule) {
+  const { cBondQFAromatic } = molecule.getOCL().Molecule;
+  for (let bond = 0; bond < fragment.getAllBonds(); bond++) {
+    const moleculeBond = molecule.getBond(
+      fragment.getAtomMapNo(fragment.getBondAtom(0, bond)) - 1,
+      fragment.getAtomMapNo(fragment.getBondAtom(1, bond)) - 1,
+    );
+    if (molecule.isAromaticBond(moleculeBond)) {
+      fragment.setBondQueryFeature(bond, cBondQFAromatic, true);
+    }
+  }
 }
 
 /**

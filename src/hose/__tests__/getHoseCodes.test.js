@@ -34,11 +34,11 @@ describe('getHoseCodes', () => {
     expect(distincts).toHaveLength(6);
     expect(distincts).toStrictEqual([
       'fH@NJ`uWj\u007Fth\\Jj|D@',
-      'eM@HpCbJCVUM{Kk[\u007FRP\\Jj~AHHa@',
-      'gJP@DiP@CbB`uQRUhwjKej}Yo}H`\\Jj}@RADDpPa@',
+      'eM@HpCbJCVUM{Kk[\u007FRP\\JjJUWpIADH',
+      'gJP@DiP@CbB`uQRUhwjKej}Yo}H`\\JjIEIVktAHDPSABD@',
       'fHdrA\u007FRaDj`',
       'eFBBYcAuUzg\u007FRPQJj}A@',
-      'gC`HALiM@AuiJu{Qu^o}H`QJj~`QALD@',
+      'gC`HALiM@AuiJu{Qu^o}H`QJjJdj~`QALD@',
     ]);
   });
 
